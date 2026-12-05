@@ -114,12 +114,12 @@ python manage.py runserver
 Proxy postgres server (fly.io) to `localhost`:
 
 ```sh
-flyctl proxy 15432:5432 -a zootable-na-db
+flyctl proxy 15432:5432 -a zootable-na-db-v16
 ```
 
 Dump the database to `latest.dump`:
 
-note: need to have same version as server version (14.2)
+note: need to have same version as server version (16)
 
 ```sh
 PGPASSWORD=[PASSWORD] pg_dump -Fc --no-acl --no-owner -h localhost -p 15432 -v -U na_zootable zootable > latest.dump
