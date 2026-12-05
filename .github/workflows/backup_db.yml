@@ -31,19 +31,27 @@ jobs:
 
       - name: dump the database
         run: |
-          flyctl proxy 5432:5432 -a zootable-na-db &
+          flyctl proxy 5432:5432 -a zootable-na-db-v16 &
           PROXY_PID=$!
 
           # Wait for proxy to be ready
           sleep 5
+          proxy_ready=false
           for i in {1..30}; do
             if pg_isready -h localhost -U na_zootable -d zootable; then
               echo "Database proxy is ready"
+              proxy_ready=true
               break
             fi
             echo "Waiting for database proxy... ($i/30)"
             sleep 2
           done
+
+          if [ "$proxy_ready" != "true" ]; then
+            echo "ERROR: Database proxy never became ready - check that the fly app exists and FLY_API_TOKEN is valid"
+            kill $PROXY_PID || true
+            exit 1
+          fi
 
           docker run --rm --network host \
             -v $(pwd):$(pwd) \

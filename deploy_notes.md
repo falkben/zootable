@@ -6,7 +6,7 @@
 
 ## Connect to db
 
-`flyctl postgres connect -a zootable-na-db`
+`flyctl postgres connect -a zootable-na-db-v16`
 
 Can also proxy to localhost using `flyctl proxy`.
 
@@ -35,7 +35,7 @@ cat .private/.env-fly | flyctl secrets import
 Proxy postgres server to `localhost`:
 
 ```sh
-flyctl proxy 15432:5432 -a zootable-na-db
+flyctl proxy 15432:5432 -a zootable-na-db-v16
 ```
 
 Dump the database to `latest.dump`:
@@ -52,7 +52,7 @@ pg_dump -Fc --no-acl --no-owner -h localhost -p 15432 -v -U na_zootable zootable
 Proxy postgres server to `localhost`:
 
 ```sh
-flyctl proxy 15432:5432 -a zootable-na-db
+flyctl proxy 15432:5432 -a zootable-na-db-v16
 ```
 
 Set the POSTGRES URI:
