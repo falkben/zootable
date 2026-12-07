@@ -56,7 +56,7 @@ jobs:
           docker run --rm --network host \
             -v $(pwd):$(pwd) \
             -w $(pwd) \
-            -e PGPASSWORD=$PGPASSWORD \
+            --env PGPASSWORD \
             postgres:16-alpine \
             pg_dump -Fc -h localhost -U na_zootable zootable > zootable.dump
 
