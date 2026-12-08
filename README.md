@@ -122,7 +122,7 @@ Dump the database to `latest.dump`:
 note: need to have same version as server version (16)
 
 ```sh
-PGPASSWORD=[PASSWORD] pg_dump -Fc --no-acl --no-owner -h localhost -p 15432 -v -U na_zootable zootable > latest.dump
+PGPASSWORD=[PASSWORD] pg_dump -Fc --no-acl --no-owner -h localhost -p 15432 -v -U postgres zootable > latest.dump
 ```
 
 ### Restore database from dump

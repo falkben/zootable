@@ -7,8 +7,6 @@ on:
   workflow_dispatch:
 
 env:
-  FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
-  PGPASSWORD: ${{ secrets.PGPASSWORD }}
   UV_SYSTEM_PYTHON: 1
 
 jobs:
@@ -30,6 +28,10 @@ jobs:
         uses: superfly/flyctl-actions/setup-flyctl@master
 
       - name: dump the database
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          PGPASSWORD: ${{ secrets.PGPASSWORD }}
+          DB_USER: postgres
         run: |
           flyctl proxy 5432:5432 -a zootable-na-db-v16 &
           PROXY_PID=$!
@@ -38,7 +40,7 @@ jobs:
           sleep 5
           proxy_ready=false
           for i in {1..30}; do
-            if pg_isready -h localhost -U na_zootable -d zootable; then
+            if pg_isready -h localhost -U $DB_USER -d zootable; then
               echo "Database proxy is ready"
               proxy_ready=true
               break
@@ -56,9 +58,9 @@ jobs:
           docker run --rm --network host \
             -v $(pwd):$(pwd) \
             -w $(pwd) \
-            -e PGPASSWORD=$PGPASSWORD \
+            --env PGPASSWORD \
             postgres:16-alpine \
-            pg_dump -Fc -h localhost -U na_zootable zootable > zootable.dump
+            pg_dump -Fc -h localhost -U $DB_USER zootable > zootable.dump
 
             kill $PROXY_PID || true
 
