@@ -7,9 +7,6 @@ on:
   workflow_dispatch:
 
 env:
-  FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
-  PGPASSWORD: ${{ secrets.PGPASSWORD }}
-  DB_USER: postgres
   UV_SYSTEM_PYTHON: 1
 
 jobs:
@@ -31,6 +28,10 @@ jobs:
         uses: superfly/flyctl-actions/setup-flyctl@master
 
       - name: dump the database
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          PGPASSWORD: ${{ secrets.PGPASSWORD }}
+          DB_USER: postgres
         run: |
           flyctl proxy 5432:5432 -a zootable-na-db-v16 &
           PROXY_PID=$!
