@@ -9,6 +9,7 @@ on:
 env:
   FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
   PGPASSWORD: ${{ secrets.PGPASSWORD }}
+  DB_USER: ${{ secrets.DB_USER }}
   UV_SYSTEM_PYTHON: 1
 
 jobs:
@@ -38,7 +39,7 @@ jobs:
           sleep 5
           proxy_ready=false
           for i in {1..30}; do
-            if pg_isready -h localhost -U na_zootable -d zootable; then
+            if pg_isready -h localhost -U $DB_USER -d zootable; then
               echo "Database proxy is ready"
               proxy_ready=true
               break
@@ -58,7 +59,7 @@ jobs:
             -w $(pwd) \
             --env PGPASSWORD \
             postgres:16-alpine \
-            pg_dump -Fc -h localhost -U na_zootable zootable > zootable.dump
+            pg_dump -Fc -h localhost -U $DB_USER zootable > zootable.dump
 
             kill $PROXY_PID || true
 
