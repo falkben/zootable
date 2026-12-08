@@ -9,7 +9,7 @@ on:
 env:
   FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
   PGPASSWORD: ${{ secrets.PGPASSWORD }}
-  DB_USER: ${{ secrets.DB_USER }}
+  DB_USER: postgres
   UV_SYSTEM_PYTHON: 1
 
 jobs:

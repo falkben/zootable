@@ -42,7 +42,7 @@ Dump the database to `latest.dump`:
 
 ```sh
 export PGPASSWORD=[PASSWORD]
-pg_dump -Fc --no-acl --no-owner -h localhost -p 15432 -v -U na_zootable zootable > latest.dump
+pg_dump -Fc --no-acl --no-owner -h localhost -p 15432 -v -U postgres zootable > latest.dump
 ```
 
 (command above mimics heroku's)
@@ -58,7 +58,7 @@ flyctl proxy 15432:5432 -a zootable-na-db-v16
 Set the POSTGRES URI:
 
 ```sh
-FLY_POSTGRES_URI=postgres://na_zootable:[PASSWORD]@localhost:15432/zootable
+FLY_POSTGRES_URI=postgres://postgres:[PASSWORD]@localhost:15432/zootable
 ```
 
 Apply the database dump
