@@ -173,9 +173,9 @@ django==6.1.4 \
     #   django-allauth
     #   django-browser-reload
     #   django-extensions
-django-allauth==65.23.1 \
-    --hash=sha256:58388ee5b48b35f55c1cee975ca29056f0566fad91713ed07a2ed9a1016694cd \
-    --hash=sha256:b85dbf022452243caa888fd3cae2e03d651f4270b751fe93f2e1bac9bfaed1e6
+django-allauth==65.23.4 \
+    --hash=sha256:2b555a519c9bcda9d57ae6ed8f04d465475728137a09f01deeb263eac01e7461 \
+    --hash=sha256:d6e0db7cdd68bdfa4c01d6df4d4d6c7c03690277efb3f046f75d7344ecac318e
     # via zootable (pyproject.toml)
 django-browser-reload==1.21.0 \
     --hash=sha256:0b2a86ab460774fa9bb142a121c70e75a72f18109f51a4f6de409cd633d3a70d \
